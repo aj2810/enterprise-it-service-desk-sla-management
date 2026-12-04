@@ -1,0 +1,17 @@
+# Python virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local databases
+*.db
+*.sqlite3
+
+# Environment secrets
+.env
+.streamlit/secrets.toml
+
+# Editor settings
+.vscode/
