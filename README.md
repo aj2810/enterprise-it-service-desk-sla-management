@@ -1,90 +1,64 @@
-# EnterpriseDesk – Enterprise IT Service Desk & SLA Management Simulator
+# EnterpriseDesk — IT Service Desk & SLA Management Simulator
 
-A Python-based IT Service Desk application built with Streamlit and SQLite. EnterpriseDesk simulates common IT support operations, including ticket management, agent assignment, SLA monitoring, escalation workflows, and ticket audit history.
+**Python · Streamlit · SQLite · SQL · Pandas**
 
-## Project Overview
+<p align="left">
+  <a href="https://enterprise-it-service-desk-sla-management-fosasyakckqyehq4psgu.streamlit.app/"><strong>Open the live application →</strong></a>
+  &nbsp; | &nbsp;
+  <a href="https://github.com/aj2810/enterprise-it-service-desk-sla-management">View source code</a>
+</p>
 
-EnterpriseDesk demonstrates how an IT service desk can manage incidents and service requests throughout their lifecycle, from ticket creation to resolution.
+EnterpriseDesk is a portfolio application that simulates common IT service-desk workflows, from incident and service-request registration through assignment, status updates, escalation, SLA deadline monitoring and ticket history.
 
-The application provides an interactive dashboard to monitor ticket statuses, priorities, SLA deadlines, and agent workloads.
+> **Project scope:** This is a learning / portfolio simulator, not a production ITSM platform. It uses local SQLite storage and simplified demonstration SLA rules.
 
-**Project type:** Portfolio / Learning Project  
-**Application:** IT Service Desk & SLA Management Simulator
+## What you can explore
 
-## Technology Stack
+- **Create tickets:** register incidents and service requests with a subject, description, category and priority (P1–P4).
+- **Assign agents:** assign open tickets to available support agents and record assignment history.
+- **Manage ticket status:** move tickets through Open, Assigned, In Progress, Pending, Escalated, Resolved and Closed states.
+- **Escalate support:** demonstrate L1-to-L2 and L2-to-L3 escalation, including reassignment to an available agent at the next support level.
+- **Monitor SLA deadlines:** calculate response and resolution deadlines from ticket creation time and the configured priority policy.
+- **Review ticket history:** inspect recorded creation, assignment, status-change and escalation events.
+- **View operations dashboard:** review ticket totals, status and priority distributions, agent workload and recent tickets.
+- **Search and filter:** find tickets in the register and filter the displayed list by status.
 
-- **Python** – Application logic and backend operations
-- **Streamlit** – Interactive web interface
-- **SQLite** – Relational database
-- **Pandas** – Data handling and tabular reporting
-- **Plotly** – Data visualization (where implemented)
-- **SQL** – Data retrieval, filtering, joins, and database operations
+## Demonstration SLA policy
 
-## Key Features
-
-### 1. Ticket Management
-- Create incidents and service requests.
-- Categorize tickets by issue type.
-- Assign priority levels (P1–P4).
-- View and filter existing tickets.
-
-### 2. Agent Assignment
-- Assign tickets to available support agents.
-- Track agent assignments and support levels.
-- Monitor active ticket workloads.
-
-### 3. SLA Monitoring
-- Calculate response and resolution deadlines based on ticket priority.
-- Display SLA deadlines.
-- Identify potential SLA breaches.
-
-Configured demonstration SLA targets:
-
-| Priority | Response Target | Resolution Target |
+| Priority | Response deadline | Resolution deadline |
 |---|---:|---:|
 | P1 | 15 minutes | 4 hours |
 | P2 | 30 minutes | 8 hours |
 | P3 | 4 hours | 24 hours |
 | P4 | 8 hours | 72 hours |
 
-### 4. Ticket Status Management
-Manage ticket progress through statuses such as:
-- Open
-- Assigned
-- In Progress
-- Pending
-- Escalated
-- Resolved
-- Closed
+The application calculates deadlines from the ticket's creation timestamp. The response-breach indicator is a simplified demonstration rule: it flags an overdue response deadline while a ticket is still Open. It does not record an actual first-response timestamp or implement a complete enterprise SLA measurement engine.
 
-### 5. Escalation Management
-- Escalate tickets from L1 to L2 and L2 to L3.
-- Assign tickets to the next support level.
-- Record escalation reasons and history.
+## Technology stack
 
-### 6. Ticket History / Audit Trail
-- Maintain a record of ticket creation.
-- Track assignments and status changes.
-- Record escalation events.
-- Capture action details and notes.
+- **Python** — application logic and workflow modules
+- **Streamlit** — interactive web interface
+- **SQLite** — relational data storage
+- **SQL** — database schema, queries, joins and updates
+- **Pandas** — dashboard tables and reporting
 
-### 7. Operational Dashboard
-- Monitor ticket KPIs.
-- Visualize ticket status distribution.
-- View priority distribution.
-- Monitor agent workloads.
-- Review recent tickets.
+## Application sections
 
-## Project Structure
+1. Dashboard
+2. Create Ticket
+3. Assign Ticket
+4. Update Ticket
+5. Escalate Ticket
+6. Ticket History
+7. SLA Monitoring
+8. All Tickets
+
+## Project structure
 
 ```text
-EnterpriseDesk/
-│
+.
 ├── app.py
 ├── requirements.txt
-├── README.md
-├── .gitignore
-│
 ├── database/
 │   ├── db.py
 │   ├── init_db.py
@@ -96,7 +70,6 @@ EnterpriseDesk/
 │   ├── test_status.py
 │   ├── test_ticket.py
 │   └── verify_db.py
-│
 └── modules/
     ├── assignment.py
     ├── escalation.py
@@ -107,118 +80,82 @@ EnterpriseDesk/
     └── tickets.py
 ```
 
-## Installation and Setup
+## Run locally
 
 ### Prerequisites
+
 - Python 3.10 or later
 - Git
-- Visual Studio Code (recommended)
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd EnterpriseDesk
+git clone https://github.com/aj2810/enterprise-it-service-desk-sla-management.git
+cd enterprise-it-service-desk-sla-management
 ```
 
-### 2. Create a virtual environment
-
-```bash
-python -m venv venv
-```
-
-### 3. Activate the environment
+### 2. Create and activate a virtual environment
 
 Windows PowerShell:
 
 ```powershell
+python -m venv venv
 .\venv\Scripts\Activate.ps1
 ```
 
-### 4. Install dependencies
+macOS / Linux:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 5. Initialize and seed the database
-
-Use the database initialization and seed scripts included in the project:
+### 4. Initialise and seed the database
 
 ```bash
 python database/init_db.py
 python database/seed_db.py
 ```
 
-### 6. Run the application
+### 5. Launch the application
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser, generally at:
+Streamlit normally opens the application at `http://localhost:8501`.
 
-```text
-http://localhost:8501
-```
+## Testing and verification
 
-## Testing and Verification
+The repository includes small workflow checks for ticket creation, assignment, escalation, status updates, SLA calculation and database verification. The application was also manually checked against its primary workflows, including ticket creation, assignment, status changes, escalation, ticket history and SLA breach display.
 
-The project has undergone manual functional testing of the primary workflows, including:
+## Current scope and limitations
 
-- Ticket creation
-- Agent assignment
-- SLA deadline calculation
-- Ticket status updates
-- L1-to-L2 escalation
-- Ticket history and audit trail
-- Ticket resolution
-- Dashboard KPI updates
-
-Python compilation was also checked using:
-
-```bash
-python -m compileall app.py database modules
-```
-
-Dependency consistency was checked using:
-
-```bash
-python -m pip check
-```
-
-## Current Scope and Limitations
-
-This is a portfolio demonstration and simulated service desk environment, not a production ITSM platform.
-
-- Uses locally stored SQLite data.
-- Does not currently integrate with ServiceNow, Jira Service Management, or other external ITSM platforms.
+- Uses SQLite rather than a managed production database.
+- Does not integrate with ServiceNow, Jira Service Management or other external ITSM platforms.
 - Does not implement enterprise authentication or role-based access control.
-- Does not send real email or notification alerts.
-- SLA calculations use simplified demonstration rules and do not implement a full first-response measurement engine.
-- Cloud deployment requires consideration of SQLite persistence and hosting limitations.
+- Does not send email or notification alerts.
+- Uses simplified priority-based SLA deadlines; business calendars, pauses, actual first-response timestamps and complex SLA policies are outside the current scope.
+- Cloud-hosted SQLite persistence depends on the hosting environment and should not be treated as production-grade storage.
 
-## Learning Outcomes
+## Skills demonstrated
 
-This project demonstrates practical application of:
-
-- Python programming and modular application design
-- Relational database design and SQLite
-- SQL queries and database relationships
-- CRUD operations
-- IT service management workflows
-- SLA tracking and escalation logic
-- Data handling and dashboard reporting
-- Functional testing and debugging
+**Python application logic · Streamlit · SQLite · SQL · CRUD workflows · Relational data modelling · IT service-desk processes · Ticket lifecycle management · SLA deadline calculations · Escalation workflows · Functional testing**
 
 ## Author
 
 **Ajinkya Girase**
 
-GitHub: https://github.com/aj2810
-
-LinkedIn: https://www.linkedin.com/in/ajinkya-girase/
+- [GitHub](https://github.com/aj2810)
+- [LinkedIn](https://www.linkedin.com/in/ajinkya-girase/)
+- [Email](mailto:ajinkyagirase8@gmail.com)
 
 ---
 
-*Built as a hands-on portfolio project to demonstrate foundational IT Service Desk, Application Support, Python, SQL, and operational reporting skills.*
+*Built as a hands-on portfolio project to demonstrate foundational IT Service Desk, Application Support, IT Operations, Python and SQL skills.*
